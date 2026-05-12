@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adult ADHD Pattern Assessment — Free Insight Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F4F1EC;
+  --surface: #FFFFFF;
+  --primary: #2D6B60;
+  --primary-dark: #1E4D44;
+  --primary-light: #3A8C7E;
+  --primary-bg: #EDF5F3;
+  --accent: #BF6B3A;
+  --accent-light: #D4844F;
+  --accent-bg: #FAF0E9;
+  --text: #1A1A18;
+  --text-muted: #6B6760;
+  --text-light: #9B9790;
+  --border: #E2DDD5;
+  --border-focus: #2D6B60;
+  --shadow: 0 2px 16px rgba(0,0,0,0.07);
+  --shadow-lg: 0 8px 48px rgba(0,0,0,0.11);
+  --r: 14px;
+  --r-sm: 10px;
+  --r-xs: 7px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1,h2,h3,h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+.hidden { display: none !important; }
+img { max-width: 100%; }
+a { color: var(--primary); }
+
+/* ── NAV ── */
+.nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(244,241,236,0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 24px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700;
+  color: var(--primary-dark);
+  letter-spacing: -0.3px;
+}
+.nav-brand span { color: var(--accent); }
+.nav-badge {
+  font-size: 11px; font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-bg);
+  border: 1px solid rgba(45,107,96,0.2);
+  padding: 4px 10px; border-radius: 20px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+/* ── STEP WRAPPER ── */
+.step { min-height: calc(100vh - 55px); }
+.step-inner {
+  max-width: 760px; margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+.step-inner.narrow { max-width: 580px; }
+.step-inner.wide { max-width: 900px; }
+
+/* ── LANDING PAGE ── */
+.hero {
+  text-align: center;
+  max-width: 680px; margin: 0 auto 52px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--primary-bg);
+  border: 1px solid rgba(45,107,96,0.2);
+  color: var(--primary);
+  font-size: 12px; font-weight: 700;
+  padding: 6px 14px; border-radius: 20px;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  margin-bottom: 28px;
+}
+.hero-eyebrow::before { content: '●'; font-size: 8px; }
+.hero h1 {
+  font-size: clamp(32px, 5vw, 50px);
+  font-weight: 700; color: var(--primary-dark);
+  margin-bottom: 20px; letter-spacing: -0.5px;
+}
+.hero h1 em { font-style: italic; color: var(--accent); }
+.hero p {
+  font-size: 18px; color: var(--text-muted);
+  max-width: 540px; margin: 0 auto 36px;
+  font-weight: 400; line-height: 1.7;
+}
+.trust-grid {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px; margin-bottom: 44px;
+}
+.trust-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: 18px 16px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.trust-icon { font-size: 24px; margin-bottom: 8px; display: block; }
+.trust-item p {
+  font-size: 13px; font-weight: 600;
+  color: var(--text-muted); line-height: 1.4;
+  margin: 0;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: var(--primary);
+  color: #fff; font-family: 'Nunito', sans-serif;
+  font-size: 17px; font-weight: 700;
+  padding: 17px 44px; border-radius: 50px;
+  border: none; cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(45,107,96,0.3);
+  letter-spacing: 0.2px;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(45,107,96,0.4);
+}
+.btn-primary:active { transform: translateY(0); }
+.btn-primary .arrow { font-size: 19px; transition: transform 0.2s; }
+.btn-primary:hover .arrow { transform: translateX(4px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  background: transparent;
+  color: var(--primary); font-family: 'Nunito', sans-serif;
+  font-size: 16px; font-weight: 700;
+  padding: 15px 36px; border-radius: 50px;
+  border: 2px solid var(--primary); cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  letter-spacing: 0.2px;
+}
+.btn-secondary:hover {
+  background: var(--primary-bg);
+  transform: translateY(-1px);
+}
+.disclaimer {
+  font-size: 12px; color: var(--text-light);
+  text-align: center; margin-top: 24px;
+  max-width: 520px; margin-left: auto; margin-right: auto;
+  line-height: 1.6;
+}
+.landing-footer {
+  border-top: 1px solid var(--border);
+  padding: 24px;
+  text-align: center;
+  font-size: 12px; color: var(--text-light);
+}
+.time-note {
+  font-size: 13px; font-weight: 600; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin-top: 16px;
+}
+.time-note::before { content: '⏱'; }
+
+/* ── PROGRESS BAR ── */
+.progress-wrap {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  position: sticky; top: 55px; z-index: 90;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+.progress-meta {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label {
+  font-size: 13px; font-weight: 700; color: var(--primary);
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+.progress-count {
+  font-size: 13px; font-weight: 600; color: var(--text-muted);
+}
+.progress-bar-outer {
+  height: 6px; background: var(--border);
+  border-radius: 10px; overflow: hidden;
+}
+.progress-bar-inner {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  min-width: 16px;
+}
+
+/* ── QUESTION DISPLAY ── */
+.question-step {
+  max-width: 640px; margin: 0 auto;
+  padding: 52px 24px 80px;
+}
+.q-part-badge {
+  display: inline-block;
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--accent);
+  background: var(--accent-bg);
+  border: 1px solid rgba(191,107,58,0.2);
+  padding: 4px 12px; border-radius: 20px;
+  margin-bottom: 20px;
+}
+.q-number {
+  font-size: 13px; font-weight: 700;
+  color: var(--text-light); letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  font-family: 'Nunito', sans-serif;
+}
+.q-text {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 600; color: var(--text);
+  line-height: 1.4; margin-bottom: 36px;
+  letter-spacing: -0.2px;
+}
+.q-instruction {
+  font-size: 13px; color: var(--text-light);
+  margin-bottom: 20px; font-style: italic;
+}
+.options-list {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.option-btn {
+  display: flex; align-items: center; gap: 14px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--r); padding: 16px 20px;
+  cursor: pointer; text-align: left;
+  transition: all 0.18s ease;
+  font-family: 'Nunito', sans-serif;
+  width: 100%;
+  box-shadow: var(--shadow);
+}
+.option-btn:hover {
+  border-color: var(--primary-light);
+  background: var(--primary-bg);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(45,107,96,0.12);
+}
+.option-btn.selected {
+  border-color: var(--primary);
+  background: var(--primary-bg);
+  box-shadow: 0 0 0 3px rgba(45,107,96,0.15), var(--shadow);
+}
+.option-indicator {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid var(--border);
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.option-btn:hover .option-indicator { border-color: var(--primary-light); }
+.option-btn.selected .option-indicator {
+  background: var(--primary); border-color: var(--primary);
+}
+.option-btn.selected .option-indicator::after {
+  content: ''; width: 8px; height: 8px;
+  background: #fff; border-radius: 50%;
+}
+.option-label { font-size: 16px; font-weight: 600; color: var(--text); flex: 1; }
+.option-btn.selected .option-label { color: var(--primary-dark); }
+.option-value {
+  font-size: 12px; font-weight: 700;
+  color: var(--text-light); letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.option-btn.selected .option-value { color: var(--primary); }
+
+/* Question fade transition */
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes fadeSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(-20px); }
+}
+.q-entering { animation: fadeSlideIn 0.3s ease forwards; }
+.q-exiting { animation: fadeSlideOut 0.25s ease forwards; }
+
+/* ── PART TRANSITION ── */
+.part-transition {
+  text-align: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 52px 40px;
+  box-shadow: var(--shadow-lg);
+  max-width: 520px; margin: 0 auto;
+}
+.part-transition .icon { font-size: 48px; margin-bottom: 16px; display: block; }
+.part-transition h2 { font-size: 28px; color: var(--primary-dark); margin-bottom: 12px; }
+.part-transition p { color: var(--text-muted); font-size: 16px; margin-bottom: 28px; line-height: 1.65; }
+
+/* ── EMAIL CAPTURE ── */
+.email-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 52px 48px;
+  box-shadow: var(--shadow-lg);
+  text-align: center;
+}
+.email-card .complete-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--primary-bg);
+  border: 2px solid rgba(45,107,96,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; margin: 0 auto 24px;
+}
+.email-card h2 {
+  font-size: 32px; color: var(--primary-dark);
+  margin-bottom: 14px;
+}
+.email-card .subtitle {
+  font-size: 16px; color: var(--text-muted);
+  margin-bottom: 32px; line-height: 1.7;
+}
+.included-list {
+  list-style: none; text-align: left;
+  background: var(--bg);
+  border-radius: var(--r); padding: 24px 28px;
+  margin-bottom: 32px;
+}
+.included-list li {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+  padding: 6px 0;
+}
+.included-list li::before {
+  content: '✓';
+  color: var(--primary); font-weight: 800;
+  font-size: 14px; flex-shrink: 0;
+}
+.email-field-wrap {
+  position: relative; margin-bottom: 14px;
+}
+.email-input {
+  width: 100%; padding: 16px 20px;
+  border: 2px solid var(--border);
+  border-radius: 50px; font-family: 'Nunito', sans-serif;
+  font-size: 16px; color: var(--text);
+  background: var(--surface);
+  outline: none; transition: border-color 0.2s;
+  text-align: center;
+}
+.email-input:focus { border-color: var(--primary); }
+.email-input::placeholder { color: var(--text-light); }
+.email-error {
+  font-size: 13px; color: #D94F4F;
+  font-weight: 600; margin-bottom: 10px;
+}
+.privacy-note {
+  font-size: 12px; color: var(--text-light);
+  margin-top: 14px; display: flex; align-items: center; justify-content: center; gap: 5px;
+}
+.privacy-note::before { content: '🔒'; font-size: 11px; }
+.skip-link {
+  font-size: 13px; color: var(--text-light);
+  cursor: pointer; margin-top: 14px; display: block;
+  text-decoration: underline; text-underline-offset: 3px;
+  transition: color 0.15s;
+}
+.skip-link:hover { color: var(--text-muted); }
+
+/* ── LOADING STATE ── */
+.loading-screen {
+  text-align: center; padding: 80px 24px;
+}
+.spinner {
+  width: 44px; height: 44px;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  margin: 0 auto 20px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.loading-screen p { color: var(--text-muted); font-size: 16px; font-weight: 500; }
+
+/* ── RESULTS PAGE ── */
+.results-header {
+  text-align: center; margin-bottom: 40px;
+}
+.result-tier-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  padding: 7px 16px; border-radius: 20px;
+  margin-bottom: 20px;
+}
+.tier-low { background: #E8F5EC; color: #2D7A4A; border: 1px solid rgba(45,122,74,0.25); }
+.tier-mild { background: #FFF5E0; color: #9A6B00; border: 1px solid rgba(154,107,0,0.25); }
+.tier-high { background: #FFF0E8; color: #C05A1A; border: 1px solid rgba(192,90,26,0.25); }
+.tier-very-high { background: #FAEAEA; color: #B83030; border: 1px solid rgba(184,48,48,0.25); }
+.results-header h1 { font-size: clamp(28px, 5vw, 42px); color: var(--primary-dark); margin-bottom: 14px; }
+.results-header .summary { font-size: 17px; color: var(--text-muted); max-width: 580px; margin: 0 auto; line-height: 1.7; }
+.score-display {
+  display: flex; gap: 16px; justify-content: center;
+  flex-wrap: wrap; margin: 32px 0;
+}
+.score-pill {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 18px 24px;
+  text-align: center; min-width: 130px;
+  box-shadow: var(--shadow);
+}
+.score-pill .val {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; font-weight: 700;
+  color: var(--primary-dark); line-height: 1;
+  margin-bottom: 4px;
+}
+.score-pill .max { font-size: 16px; color: var(--text-light); }
+.score-pill .lbl {
+  font-size: 12px; font-weight: 700; color: var(--text-muted);
+  letter-spacing: 0.8px; text-transform: uppercase;
+  margin-top: 6px;
+}
+
+/* ── RESULT SECTION CARDS ── */
+.result-section {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px; padding: 36px 40px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.result-section.accent-left {
+  border-left: 4px solid var(--primary);
+}
+.result-section.accent-orange {
+  border-left: 4px solid var(--accent);
+}
+.section-eyebrow {
+  font-size: 11px; font-weight: 800;
+  color: var(--primary); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-eyebrow.orange { color: var(--accent); }
+.result-section h3 {
+  font-size: 22px; color: var(--text);
+  margin-bottom: 14px;
+}
+.result-section p {
+  font-size: 15px; color: var(--text-muted);
+  line-height: 1.75;
+}
+.result-section p + p { margin-top: 10px; }
+
+/* Presentation type */
+.presentation-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700;
+  padding: 8px 16px; border-radius: 20px;
+  margin-bottom: 14px;
+  text-transform: uppercase; letter-spacing: 0.8px;
+}
+.ptype-inattentive { background: #E8F0FF; color: #2B4EAA; border: 1px solid rgba(43,78,170,0.2); }
+.ptype-hyperactive { background: #FFF0E8; color: #AA3E2B; border: 1px solid rgba(170,62,43,0.2); }
+.ptype-combined { background: #F0E8FF; color: #7B2BAA; border: 1px solid rgba(123,43,170,0.2); }
+
+/* traits list */
+.traits-list {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8px; margin-top: 16px;
+}
+.trait-item {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+  line-height: 1.4;
+}
+.trait-item::before {
+  content: '•'; color: var(--primary);
+  font-size: 18px; line-height: 1.2; flex-shrink: 0;
+}
+
+/* Validation section */
+.validation-card {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  color: #fff; border-radius: 20px; padding: 44px 44px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 40px rgba(45,107,96,0.25);
+}
+.validation-card .eyebrow {
+  font-size: 11px; font-weight: 800;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: rgba(255,255,255,0.55); margin-bottom: 12px;
+}
+.validation-card h3 {
+  font-size: 26px; color: #fff; margin-bottom: 16px;
+  line-height: 1.25;
+}
+.validation-card p {
+  font-size: 15px; color: rgba(255,255,255,0.75);
+  line-height: 1.75;
+}
+.validation-card p + p { margin-top: 10px; }
+
+/* Strategy card */
+.strategy-card {
+  background: var(--accent-bg);
+  border: 1px solid rgba(191,107,58,0.2);
+  border-radius: 20px; padding: 36px 40px;
+  margin-bottom: 20px;
+}
+.strategy-card .eyebrow {
+  font-size: 11px; font-weight: 800;
+  color: var(--accent); letter-spacing: 1.5px;
+  text-transform: uppercase; margin-bottom: 12px;
+}
+.strategy-card h3 { font-size: 22px; color: var(--text); margin-bottom: 16px; }
+.strategy-rule {
+  display: flex; gap: 16px; margin-top: 20px; flex-wrap: wrap;
+}
+.rule-box {
+  flex: 1; min-width: 140px;
+  background: var(--surface);
+  border: 1px solid rgba(191,107,58,0.18);
+  border-radius: var(--r); padding: 20px 18px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.rule-box .rule-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 44px; font-weight: 700;
+  color: var(--accent); line-height: 1;
+  margin-bottom: 4px;
+}
+.rule-box .rule-unit {
+  font-size: 12px; font-weight: 700;
+  color: var(--accent); letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 8px;
+}
+.rule-box .rule-desc { font-size: 13px; font-weight: 600; color: var(--text-muted); line-height: 1.4; }
+.rule-connector {
+  display: flex; align-items: center;
+  font-size: 22px; color: var(--text-light);
+  padding-top: 10px;
+}
+
+/* Community CTA */
+.community-card {
+  background: var(--surface);
+  border: 2px solid var(--primary);
+  border-radius: 20px; padding: 44px 40px;
+  text-align: center; margin-bottom: 20px;
+  box-shadow: var(--shadow-lg);
+}
+.community-card h3 { font-size: 28px; color: var(--primary-dark); margin-bottom: 14px; }
+.community-card p { font-size: 16px; color: var(--text-muted); margin-bottom: 28px; line-height: 1.7; }
+.community-features {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 10px; margin-bottom: 32px; text-align: left;
+}
+.cf-item {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 14px; font-weight: 600; color: var(--text-muted);
+}
+.cf-item::before {
+  content: '✓'; color: var(--primary); font-weight: 800; flex-shrink: 0;
+}
+
+/* Part B significant notice */
+.partb-notice {
+  background: var(--accent-bg);
+  border: 1px solid rgba(191,107,58,0.22);
+  border-radius: var(--r); padding: 16px 20px;
+  display: flex; gap: 12px; align-items: flex-start;
+  margin-bottom: 20px;
+}
+.partb-notice .icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+.partb-notice p { font-size: 14px; font-weight: 600; color: var(--text-muted); line-height: 1.55; }
+
+/* Final disclaimer */
+.final-disclaimer {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r); padding: 20px 24px;
+  font-size: 12.5px; color: var(--text-light);
+  line-height: 1.7; text-align: center;
+  margin-top: 30px;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 600px) {
+  .trust-grid { grid-template-columns: 1fr; }
+  .email-card { padding: 36px 24px; }
+  .result-section { padding: 26px 22px; }
+  .validation-card { padding: 32px 24px; }
+  .strategy-card { padding: 28px 22px; }
+  .community-card { padding: 32px 22px; }
+  .community-features { grid-template-columns: 1fr; }
+  .traits-list { grid-template-columns: 1fr; }
+  .step-inner { padding: 40px 18px 60px; }
+  .question-step { padding: 36px 18px 60px; }
+  .score-display { gap: 10px; }
+  .score-pill { min-width: 110px; padding: 14px 16px; }
+  .score-pill .val { font-size: 28px; }
+  .strategy-rule { gap: 10px; }
+  .rule-connector { display: none; }
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.5s ease forwards; }
+.fade-in-delay-1 { animation: fadeIn 0.5s ease 0.1s both; }
+.fade-in-delay-2 { animation: fadeIn 0.5s ease 0.2s both; }
+.fade-in-delay-3 { animation: fadeIn 0.5s ease 0.3s both; }
+.fade-in-delay-4 { animation: fadeIn 0.5s ease 0.4s both; }
+.fade-in-delay-5 { animation: fadeIn 0.5s ease 0.5s both; }
+.fade-in-delay-6 { animation: fadeIn 0.5s ease 0.6s both; }
+</style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav class="nav">
+  <div class="nav-brand">ADHD<span> Insight</span></div>
+  <div class="nav-badge" id="navBadge">Free Assessment</div>
+</nav>
+
+<!-- ─── STEP 1: LANDING ─── -->
+<div id="step-landing" class="step">
+  <div class="step-inner">
+    <div class="hero fade-in">
+      <div class="hero-eyebrow">Adult ADHD Pattern Assessment</div>
+      <h1>Why Does Everything Feel<br><em>Harder For Me?</em></h1>
+      <p>Understand your attention patterns, executive functioning traits, and possible ADHD presentation style — in under 5 minutes.</p>
+    </div>
+
+    <div class="trust-grid fade-in-delay-1">
+      <div class="trust-item">
+        <span class="trust-icon">🧠</span>
+        <p>Designed specifically for adults — not repurposed from childhood checklists</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">⚡</span>
+        <p>Built for adults experiencing focus, overwhelm, or executive functioning challenges</p>
+      </div>
+      <div class="trust-item">
+        <span class="trust-icon">📋</span>
+        <p>Personalized insight report delivered instantly — no waiting</p>
+      </div>
+    </div>
+
+    <div style="text-align:center;" class="fade-in-delay-2">
+      <p style="font-size:16px;font-weight:600;color:var(--text-muted);font-style:italic;margin-bottom:22px;line-height:1.6;">For many adults, this is the first time their struggles finally make sense.</p>
+      <button class="btn-primary" onclick="startAssessment()">
+        Start Free Assessment <span class="arrow">→</span>
+      </button>
+      <div class="time-note">Takes approximately 4–5 minutes</div>
+      <p class="disclaimer">This assessment is for educational and informational purposes only and is not intended to diagnose ADHD or replace professional medical advice.</p>
+    </div>
+  </div>
+  <div class="landing-footer">
+    © 2025 ADHD Insight · Privacy Policy · Not a clinical diagnostic tool · For adults 18+
+  </div>
+</div>
+
+<!-- ─── STEP 2: ASSESSMENT ─── -->
+<div id="step-assessment" class="step hidden">
+  <div class="progress-wrap">
+    <div class="progress-meta" style="max-width:640px;margin:0 auto;">
+      <span class="progress-label" id="progressLabel">Part A — Core Symptoms</span>
+      <span class="progress-count" id="progressCount">Question 1 of 18</span>
+    </div>
+    <div style="max-width:640px;margin:0 auto;">
+      <div class="progress-bar-outer">
+        <div class="progress-bar-inner" id="progressBar" style="width:5%;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="question-step" id="questionContainer">
+    <!-- Dynamically rendered -->
+  </div>
+</div>
+
+<!-- ─── PART TRANSITION (within assessment) ─── -->
+<div id="step-part-transition" class="step hidden">
+  <div class="step-inner narrow" style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 55px);">
+    <div class="part-transition fade-in">
+      <span class="icon">✅</span>
+      <h2>Part A Complete</h2>
+      <p>Well done. You've completed the 6 core screening questions.<br><br>Part B contains 12 additional questions that help identify your symptom patterns and presentation style.</p>
+      <button class="btn-primary" onclick="startPartB()">
+        Continue to Part B <span class="arrow">→</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── STEP 3: EMAIL CAPTURE ─── -->
+<div id="step-email" class="step hidden">
+  <div class="step-inner narrow" style="display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 55px);">
+    <div class="email-card fade-in" style="width:100%;">
+      <div class="complete-icon">✅</div>
+      <h2>Your Results Are Ready</h2>
+      <p class="subtitle">Enter your email to reveal your personalized ADHD insight report and practical next-step guidance.</p>
+
+      <ul class="included-list">
+        <li>ADHD symptom consistency score</li>
+        <li>Possible ADHD presentation style</li>
+        <li>Executive function insights</li>
+        <li>One practical ADHD-friendly coping strategy</li>
+        <li>Community support invitation</li>
+      </ul>
+
+      <div id="emailError" class="email-error hidden"></div>
+      <div class="email-field-wrap">
+        <input type="email" id="emailInput" class="email-input" placeholder="Enter your email address" autocomplete="email" />
+      </div>
+      <button class="btn-primary" onclick="submitEmail()" style="width:100%;">
+        Reveal My Results <span class="arrow">→</span>
+      </button>
+      <p class="privacy-note">We respect your privacy. Your information will never be sold or shared.</p>
+      <a class="skip-link" onclick="submitEmail(true)">Skip — show my results without email</a>
+    </div>
+  </div>
+</div>
+
+<!-- ─── LOADING ─── -->
+<div id="step-loading" class="step hidden">
+  <div class="loading-screen">
+    <div class="spinner"></div>
+    <p>Calculating your personalized insight report…</p>
+  </div>
+</div>
+
+<!-- ─── STEP 4: RESULTS ─── -->
+<div id="step-results" class="step hidden">
+  <div class="step-inner wide" id="resultsContent">
+    <!-- Dynamically rendered -->
+  </div>
+</div>
+
+
+<script>
+// ───────────────────────────────
+//  DATA
+// ───────────────────────────────
+const QUESTIONS = [
+  // Part A (index 0–5)
+  { id: 1, text: "How often do you have trouble wrapping up the final details of a project, once the challenging parts have been done?", part: 'A' },
+  { id: 2, text: "How often do you have difficulty getting things in order when you have to do a task that requires organization?", part: 'A' },
+  { id: 3, text: "How often do you have problems remembering appointments or obligations?", part: 'A' },
+  { id: 4, text: "When you have a task that requires a lot of thought, how often do you avoid or delay getting started?", part: 'A' },
+  { id: 5, text: "How often do you fidget or squirm with your hands or feet when you have to sit down for a long time?", part: 'A' },
+  { id: 6, text: "How often do you feel overly active and compelled to do things, like you were driven by a motor?", part: 'A' },
+  // Part B (index 6–17)
+  { id: 7, text: "How often do you make careless mistakes when you have to work on a boring or difficult project?", part: 'B' },
+  { id: 8, text: "How often do you have difficulty keeping your attention when you are doing boring or repetitive work?", part: 'B' },
+  { id: 9, text: "How often do you have difficulty concentrating on what people say to you, even when they are speaking to you directly?", part: 'B' },
+  { id: 10, text: "How often do you misplace or have difficulty finding things at home or at work?", part: 'B' },
+  { id: 11, text: "How often are you distracted by activity or noise around you?", part: 'B' },
+  { id: 12, text: "How often do you leave your seat in meetings or other situations in which you are expected to remain seated?", part: 'B' },
+  { id: 13, text: "How often do you feel restless or fidgety?", part: 'B' },
+  { id: 14, text: "How often do you have difficulty unwinding and relaxing when you have time to yourself?", part: 'B' },
+  { id: 15, text: "How often do you find yourself talking too much when you are in social situations?", part: 'B' },
+  { id: 16, text: "When you're in a conversation, how often do you find yourself finishing the sentences of the people you are talking to, before they can finish them themselves?", part: 'B' },
+  { id: 17, text: "How often do you have difficulty waiting your turn in situations when turn taking is required?", part: 'B' },
+  { id: 18, text: "How often do you interrupt others when they are busy?", part: 'B' }
+];
+
+const OPTIONS = [
+  { label: 'Never', value: 0 },
+  { label: 'Rarely', value: 1 },
+  { label: 'Sometimes', value: 2 },
+  { label: 'Often', value: 3 },
+  { label: 'Very Often', value: 4 }
+];
+
+// ───────────────────────────────
+//  STATE
+// ───────────────────────────────
+let answers = new Array(18).fill(null);
+let currentQ = 0;
+let isTransitioning = false;
+
+// ───────────────────────────────
+//  NAVIGATION
+// ───────────────────────────────
+function showStep(id) {
+  ['step-landing','step-assessment','step-part-transition','step-email','step-loading','step-results']
+    .forEach(s => document.getElementById(s).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startAssessment() {
+  currentQ = 0;
+  answers = new Array(18).fill(null);
+  showStep('step-assessment');
+  renderQuestion(0);
+}
+
+function startPartB() {
+  showStep('step-assessment');
+  renderQuestion(6);
+}
+
+// ───────────────────────────────
+//  QUESTION RENDERING
+// ───────────────────────────────
+function renderQuestion(index) {
+  const q = QUESTIONS[index];
+  const container = document.getElementById('questionContainer');
+  const total = QUESTIONS.length;
+
+  // Progress
+  const pct = Math.round((index / total) * 100);
+  document.getElementById('progressBar').style.width = Math.max(pct, 5) + '%';
+  document.getElementById('progressCount').textContent = `Question ${index + 1} of ${total}`;
+  document.getElementById('progressLabel').textContent = q.part === 'A' ? 'Part A — Core Symptoms' : 'Part B — Detail & Subtype';
+
+  const html = `
+    <div class="q-entering">
+      <div class="q-part-badge">Part ${q.part} ${q.part === 'A' ? '— Core Screening' : '— Detail Assessment'}</div>
+      <div class="q-number">Question ${index + 1} of ${total}</div>
+      <div class="q-text">${q.text}</div>
+      <p class="q-instruction">Based on how you have felt over the past 6 months</p>
+      <div class="options-list" id="optionsList">
+        ${OPTIONS.map(opt => `
+          <button class="option-btn ${answers[index] === opt.value ? 'selected' : ''}"
+                  onclick="selectAnswer(${index}, ${opt.value}, this)"
+                  data-value="${opt.value}">
+            <div class="option-indicator"></div>
+            <span class="option-label">${opt.label}</span>
+            <span class="option-value">${opt.value === 0 ? '' : opt.value === 1 ? '●' : opt.value === 2 ? '●●' : opt.value === 3 ? '●●●' : '●●●●'}</span>
+          </button>
+        `).join('')}
+      </div>
+    </div>
+  `;
+  container.innerHTML = html;
+}
+
+function selectAnswer(index, value, btn) {
+  if (isTransitioning) return;
+  answers[index] = value;
+
+  // Visual feedback
+  document.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+
+  isTransitioning = true;
+
+  setTimeout(() => {
+    isTransitioning = false;
+    const nextIndex = index + 1;
+
+    if (nextIndex === 6) {
+      // Done with Part A — show transition
+      showStep('step-part-transition');
+    } else if (nextIndex >= QUESTIONS.length) {
+      // All done
+      showStep('step-email');
+      document.getElementById('navBadge').textContent = 'Results Ready';
+    } else {
+      renderQuestion(nextIndex);
+    }
+  }, 380);
+}
+
+// ───────────────────────────────
+//  EMAIL CAPTURE
+// ───────────────────────────────
+function submitEmail(skip = false) {
+  const emailInput = document.getElementById('emailInput');
+  const errorEl = document.getElementById('emailError');
+  errorEl.classList.add('hidden');
+
+  if (!skip) {
+    const email = emailInput.value.trim();
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errorEl.textContent = 'Please enter a valid email address.';
+      errorEl.classList.remove('hidden');
+      return;
+    }
+    // In production: send to your email service / CRM here
+    // e.g., fetch('/api/leads', { method: 'POST', body: JSON.stringify({ email }) })
+    console.log('Lead captured:', email);
+  }
+
+  showStep('step-loading');
+  setTimeout(() => {
+    buildResults();
+    showStep('step-results');
+    document.getElementById('navBadge').textContent = 'Your Report';
+  }, 1600);
+}
+
+// ───────────────────────────────
+//  SCORING
+// ───────────────────────────────
+function calculateScores() {
+  // Part A: Q1–6 (index 0–5)
+  const partAScore = answers.slice(0, 6).reduce((a, b) => a + (b || 0), 0);
+
+  // Part B: Q7–18 (index 6–17)
+  const partBScore = answers.slice(6, 18).reduce((a, b) => a + (b || 0), 0);
+
+  // Inattentive subscale: Q1,2,3,4,7,8,9,10,11 → index 0,1,2,3,6,7,8,9,10
+  const inattentiveIndices = [0, 1, 2, 3, 6, 7, 8, 9, 10];
+  const inattentiveScore = inattentiveIndices.reduce((sum, i) => sum + (answers[i] || 0), 0);
+  const inattentiveAvg = inattentiveScore / inattentiveIndices.length;
+
+  // Hyper-motor: Q5,6,12,13,14 → index 4,5,11,12,13
+  const hyperMotorIndices = [4, 5, 11, 12, 13];
+  const hyperMotorScore = hyperMotorIndices.reduce((sum, i) => sum + (answers[i] || 0), 0);
+
+  // Hyper-verbal: Q15,16,17,18 → index 14,15,16,17
+  const hyperVerbalIndices = [14, 15, 16, 17];
+  const hyperVerbalScore = hyperVerbalIndices.reduce((sum, i) => sum + (answers[i] || 0), 0);
+
+  const hyperScore = hyperMotorScore + hyperVerbalScore;
+  const hyperIndices = [...hyperMotorIndices, ...hyperVerbalIndices];
+  const hyperAvg = hyperScore / hyperIndices.length;
+
+  // Determine tier
+  let tier;
+  if (partAScore <= 9) tier = 'low';
+  else if (partAScore <= 13) tier = 'mild';
+  else if (partAScore <= 17) tier = 'high';
+  else tier = 'very-high';
+
+  // Determine presentation type
+  let presentation;
+  const threshold = 2.0; // avg of "Sometimes"
+  if (inattentiveAvg >= threshold && hyperAvg >= threshold) {
+    presentation = 'combined';
+  } else if (inattentiveAvg >= hyperAvg) {
+    presentation = 'inattentive';
+  } else {
+    presentation = 'hyperactive';
+  }
+
+  // Part B clinically significant?
+  const partBSignificant = partBScore >= 27;
+
+  return { partAScore, partBScore, inattentiveScore, hyperScore, inattentiveAvg, hyperAvg, tier, presentation, partBSignificant };
+}
+
+// ───────────────────────────────
+//  BUILD RESULTS PAGE
+// ───────────────────────────────
+function buildResults() {
+  const s = calculateScores();
+  const container = document.getElementById('resultsContent');
+
+  const tierData = {
+    'low': {
+      label: 'Lower Consistency', badgeClass: 'tier-low',
+      icon: '🟡',
+      headline: 'Lower Consistency With Adult ADHD Patterns',
+      summary: 'Your responses show a lower consistency with common adult ADHD symptom patterns. Some challenges with focus, organization, or overwhelm can also be influenced by stress, burnout, anxiety, sleep disruption, or lifestyle factors.',
+      extra: 'If these challenges continue to significantly affect your daily life, consider speaking with a qualified healthcare professional.'
+    },
+    'mild': {
+      label: 'Mild to Moderate Consistency', badgeClass: 'tier-mild',
+      icon: '🟠',
+      headline: 'Mild to Moderate Consistency With ADHD Patterns',
+      summary: 'Your responses show a moderate consistency with common adult ADHD symptom patterns. You may experience challenges related to executive functioning, attention regulation, organization, or mental overwhelm that are impacting daily life.',
+      extra: 'Many adults experience these patterns for years before recognizing how significantly they affect work, routines, relationships, and emotional wellbeing.'
+    },
+    'high': {
+      label: 'High Consistency', badgeClass: 'tier-high',
+      icon: '🔴',
+      headline: 'High Consistency With Adult ADHD Symptom Patterns',
+      summary: 'Your responses show a high consistency with symptom patterns commonly associated with adult ADHD. Your results suggest meaningful executive functioning challenges that may affect focus, organization, task initiation, emotional regulation, and time management.',
+      extra: 'Many adults experiencing these patterns describe years of frustration, overwhelm, burnout, or feeling like they constantly have to work harder just to keep up.'
+    },
+    'very-high': {
+      label: 'Very High Consistency', badgeClass: 'tier-very-high',
+      icon: '🔴',
+      headline: 'Very High Consistency With Adult ADHD Patterns',
+      summary: 'Your responses show a very high consistency with symptom patterns commonly associated with adult ADHD. Your results suggest significant executive functioning and attention regulation difficulties that may strongly impact daily functioning, routines, emotional regulation, productivity, and mental load.',
+      extra: 'Many adults experiencing these patterns report chronic overwhelm, exhaustion from masking symptoms, and difficulty maintaining consistency despite strong effort and intention.'
+    }
+  };
+
+  const presentationData = {
+    'inattentive': {
+      label: 'Predominantly Inattentive', tagClass: 'ptype-inattentive',
+      headline: 'Inattentive Presentation Pattern',
+      desc: 'Your responses suggest stronger inattentive symptom patterns. This is one of the most commonly overlooked ADHD presentations in adults, particularly because it may not involve obvious hyperactivity.',
+      traits: ['Forgetfulness and missed obligations', 'Mental overwhelm and disorganization', 'Difficulty initiating tasks', 'Time blindness', 'Losing focus mid-conversation', 'Zoning out on repetitive work']
+    },
+    'hyperactive': {
+      label: 'Hyperactive / Impulsive', tagClass: 'ptype-hyperactive',
+      headline: 'Hyperactive & Impulsive Presentation Pattern',
+      desc: 'Your responses suggest stronger hyperactive or impulsive symptom patterns. In adults, this often presents as internal restlessness rather than obvious physical hyperactivity.',
+      traits: ['Internal restlessness', 'Difficulty relaxing or switching off', 'Impulsive reactions or decisions', 'Talking excessively in social situations', 'Interrupting others', 'Feeling mentally or physically "driven"']
+    },
+    'combined': {
+      label: 'Combined Presentation', tagClass: 'ptype-combined',
+      headline: 'Combined Presentation Pattern',
+      desc: 'Your responses suggest a combined ADHD symptom presentation, meaning your patterns include both inattentive and hyperactive/impulsive traits. This is the most common presentation in adults who reach assessment.',
+      traits: ['Mental overwhelm and internal restlessness simultaneously', 'Difficulty starting and finishing tasks', 'Impulsive reactions alongside forgetfulness', 'Emotional dysregulation', 'Time blindness and urgency-seeking', 'Inconsistent performance across settings']
+    }
+  };
+
+  const t = tierData[s.tier];
+  const p = presentationData[s.presentation];
+  const showPartBAlert = s.partBSignificant;
+
+  container.innerHTML = `
+    <div class="results-header fade-in">
+      <div class="result-tier-badge ${t.badgeClass}">${t.icon} ${t.label}</div>
+      <h1>${t.headline}</h1>
+      <p class="summary">${t.summary}</p>
+    </div>
+
+    <div class="score-display fade-in-delay-1">
+      <div class="score-pill">
+        <div class="val">${s.partAScore}<span class="max">/24</span></div>
+        <div class="lbl">Part A Score</div>
+      </div>
+      <div class="score-pill">
+        <div class="val">${s.partBScore}<span class="max">/48</span></div>
+        <div class="lbl">Part B Score</div>
+      </div>
+      <div class="score-pill">
+        <div class="val">${s.partAScore + s.partBScore}<span class="max">/72</span></div>
+        <div class="lbl">Total Score</div>
+      </div>
+    </div>
+
+    ${showPartBAlert ? `
+    <div class="partb-notice fade-in-delay-1">
+      <span class="icon">⚠️</span>
+      <p>Your responses suggest these challenges may be having a meaningful impact across multiple areas of your daily life. This is worth exploring further with a healthcare professional who has experience with adult ADHD.</p>
+    </div>
+    ` : ''}
+
+    <div class="result-section accent-left fade-in-delay-2">
+      <div class="section-eyebrow">📊 Symptom Context</div>
+      <h3>What Your Scores Mean</h3>
+      <p>${t.extra}</p>
+      ${s.tier !== 'low' ? `<p style="margin-top:12px;">These patterns are consistent with how adult ADHD commonly presents — particularly in individuals who have developed coping strategies that mask symptoms, or who were assessed against childhood-focused criteria that didn't capture adult presentations.</p>` : ''}
+    </div>
+
+    <div class="result-section fade-in-delay-2">
+      <div class="section-eyebrow">🔍 Presentation Style</div>
+      <div class="presentation-tag ${p.tagClass}">${p.label}</div>
+      <h3>${p.headline}</h3>
+      <p>${p.desc}</p>
+      <div class="traits-list">
+        ${p.traits.map(trait => `<div class="trait-item">${trait}</div>`).join('')}
+      </div>
+    </div>
+
+    <div class="validation-card fade-in-delay-3">
+      <div class="eyebrow">🧡 Important</div>
+      <h3>You Are Not Lazy, Broken, Or Failing</h3>
+      <p>Many adults with ADHD-related challenges spend years believing their struggles are caused by laziness, lack of discipline, or personal failure. Executive functioning difficulties are neurological patterns — not moral failings.</p>
+      <p>Challenges with task initiation, organization, procrastination, emotional regulation, or overwhelm are commonly experienced by adults with ADHD symptom patterns. The way your brain processes attention, reward, and effort is genuinely different — not defective.</p>
+    </div>
+
+    <div class="strategy-card fade-in-delay-3">
+      <div class="eyebrow">⚡ Strategy For Today</div>
+      <h3>One ADHD-Friendly Micro-Step To Try Right Now</h3>
+      <p style="color:var(--text-muted);font-size:15px;line-height:1.7;">The <strong>10-3 Rule</strong> is one of the most accessible strategies for reducing task paralysis and cognitive fatigue. It works because it makes starting feel low-stakes.</p>
+      <div class="strategy-rule">
+        <div class="rule-box">
+          <div class="rule-num">10</div>
+          <div class="rule-unit">Minutes</div>
+          <div class="rule-desc">Work on the task — any task — for just 10 minutes</div>
+        </div>
+        <div class="rule-connector">+</div>
+        <div class="rule-box">
+          <div class="rule-num">3</div>
+          <div class="rule-unit">Minutes</div>
+          <div class="rule-desc">Take a mandatory mental reset break — no guilt</div>
+        </div>
+        <div class="rule-connector">→</div>
+        <div class="rule-box">
+          <div class="rule-num" style="font-size:30px;">Repeat</div>
+          <div class="rule-unit">as needed</div>
+          <div class="rule-desc">Builds momentum without overwhelming the ADHD brain</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="community-card fade-in-delay-4">
+      <h3>You Don't Have To Navigate This Alone</h3>
+      <p>Thousands of adults are finally learning they were never broken — they just needed the right understanding, tools, and support.</p>
+      <div class="community-features">
+        <div class="cf-item">Support from others who understand</div>
+        <div class="cf-item">ADHD-friendly coping strategies</div>
+        <div class="cf-item">Educational resources & tools</div>
+        <div class="cf-item">Practical systems and frameworks</div>
+        <div class="cf-item">Ongoing guidance and encouragement</div>
+        <div class="cf-item">A safe, non-judgmental space</div>
+      </div>
+      <button class="btn-primary" onclick="joinCommunity()" style="font-size:16px;padding:16px 40px;">
+        Join The Free Community <span class="arrow">→</span>
+      </button>
+      <p style="font-size:13px;color:var(--text-light);margin-top:14px;">Free to join · No spam · Unsubscribe anytime</p>
+    </div>
+
+    ${s.tier !== 'low' ? `
+    <div class="result-section accent-orange fade-in-delay-5">
+      <div class="section-eyebrow orange">🩺 Next Steps</div>
+      <h3>Considering a Professional Evaluation?</h3>
+      <p>A formal ADHD diagnosis requires evaluation by a qualified healthcare professional — typically a psychiatrist, psychologist, or ADHD-specialist physician. This assessment cannot provide that, but it can be a useful starting point for that conversation.</p>
+      <p style="margin-top:12px;">When speaking to a professional, you can share your results from this screening. Look for clinicians who have specific experience with adult ADHD, as childhood-focused practitioners may underdiagnose adults — particularly those who have developed masking strategies.</p>
+    </div>
+    ` : ''}
+
+    <div class="final-disclaimer fade-in-delay-6">
+      <strong>Important Disclaimer:</strong> This assessment is intended for educational and informational purposes only. It is not designed to diagnose ADHD or replace professional medical evaluation, diagnosis, or treatment. If your symptoms significantly affect daily functioning, consider speaking with a qualified healthcare professional experienced in adult ADHD assessment.
+    </div>
+  `;
+}
+
+function joinCommunity() {
+  // Replace with your actual community URL
+  alert('Redirect to your community URL here — e.g., Whop, Circle, Discord, etc.');
+}
+</script>
+</body>
+</html>
